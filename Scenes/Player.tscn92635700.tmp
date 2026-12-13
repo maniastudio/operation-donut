@@ -1,0 +1,38 @@
+[gd_scene load_steps=4 format=3 uid="uid://d02fgvixmwskt"]
+
+[ext_resource type="Texture2D" uid="uid://cuayapkvsmju8" path="res://Assets/man1.png" id="1_rpqav"]
+
+[sub_resource type="GDScript" id="GDScript_3wvf0"]
+script/source = "extends CharacterBody2D
+
+const Speed = 40
+
+func _physics_process(delta: float) -> void:
+	
+	var direction: Vector2 = Input.get_vector(\"ui_left\",\"ui_right\",\"ui_up\",\"ui_down\")
+	velocity = direction * Speed
+	rotation = velocity.angle()
+	
+	move_and_slide()
+"
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_v1qfn"]
+size = Vector2(16, 16)
+
+[node name="Player" type="Node2D"]
+metadata/_tc_uuid = "3625876707501722262"
+
+[node name="CharacterBody2D" type="CharacterBody2D" parent="."]
+script = SubResource("GDScript_3wvf0")
+metadata/_tc_offline_added = true
+metadata/_tc_uuid = "4623459072839077627"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CharacterBody2D"]
+shape = SubResource("RectangleShape2D_v1qfn")
+metadata/_tc_offline_added = true
+metadata/_tc_uuid = "2009789741468277252"
+
+[node name="Sprite2D" type="Sprite2D" parent="CharacterBody2D"]
+texture = ExtResource("1_rpqav")
+metadata/_tc_offline_added = true
+metadata/_tc_uuid = "5893801550874620331"

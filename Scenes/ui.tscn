@@ -1,0 +1,41 @@
+[gd_scene load_steps=2 format=3 uid="uid://c8esth5npwbrk"]
+
+[ext_resource type="Texture2D" uid="uid://dc633rnqw0mxl" path="res://Assets/ui/menu.png" id="1_jxero"]
+
+[node name="ui" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+metadata/_tc_uuid = "7499463423247647067"
+
+[node name="MarginContainer" type="MarginContainer" parent="."]
+custom_minimum_size = Vector2(50, 50)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+metadata/_tc_offline_added = true
+metadata/_tc_uuid = "6678922772078546401"
+
+[node name="MarginContainer2" type="MarginContainer" parent="MarginContainer"]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+metadata/_tc_offline_added = true
+metadata/_tc_uuid = "6678922772078546401"
+
+[node name="NinePatchRect" type="NinePatchRect" parent="MarginContainer/MarginContainer2"]
+custom_minimum_size = Vector2(100, 150)
+layout_mode = 2
+texture = ExtResource("1_jxero")
+patch_margin_left = 1
+patch_margin_top = 4
+patch_margin_right = 2
+patch_margin_bottom = 2
+metadata/_tc_offline_added = true
+metadata/_tc_uuid = "4032907334571591668"

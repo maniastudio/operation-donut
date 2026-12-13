@@ -1,0 +1,63 @@
+[gd_scene load_steps=6 format=3 uid="uid://cfpb2yon4icdq"]
+
+[ext_resource type="Texture2D" uid="uid://0q5nl10nkv51" path="res://Assets/Ddoor/door1.png" id="1_jckdi"]
+[ext_resource type="Texture2D" uid="uid://c43m7xncadbhw" path="res://Assets/Ddoor/door2.png" id="2_176nt"]
+[ext_resource type="Texture2D" uid="uid://byxqtq7rtaqh4" path="res://Assets/Ddoor/door3.png" id="3_podam"]
+[ext_resource type="Script" uid="uid://bboiais07pvet" path="res://Scripts/dddddddor.gd" id="4_176nt"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_u7js3"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_jckdi")
+}],
+"loop": true,
+"name": &"a um no thank you",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 0.5,
+"texture": ExtResource("3_podam")
+}, {
+"duration": 0.5,
+"texture": ExtResource("2_176nt")
+}, {
+"duration": 1e+07,
+"texture": ExtResource("1_jckdi")
+}],
+"loop": true,
+"name": &"close",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 0.5,
+"texture": ExtResource("1_jckdi")
+}, {
+"duration": 0.5,
+"texture": ExtResource("2_176nt")
+}, {
+"duration": 1e+09,
+"texture": ExtResource("3_podam")
+}],
+"loop": true,
+"name": &"open",
+"speed": 5.0
+}]
+
+[node name="dddddddor" type="AnimatedSprite2D"]
+sprite_frames = SubResource("SpriteFrames_u7js3")
+animation = &"open"
+script = ExtResource("4_176nt")
+metadata/_tc_uuid = "6719687180812144829"
+
+[node name="Area2D" type="Area2D" parent="."]
+metadata/_tc_offline_added = true
+metadata/_tc_uuid = "3975659797295791908"
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Area2D"]
+polygon = PackedVector2Array(-17, 16, -17, -16, 18, -16, 18, 16)
+metadata/_tc_offline_added = true
+metadata/_tc_uuid = "4502437698733647320"
+
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]
+[connection signal="body_exited" from="Area2D" to="." method="_on_area_2d_body_exited"]
